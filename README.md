@@ -78,8 +78,8 @@ docker compose up --build
 
 Once all containers are running, open the following URLS in your browser:
 
-- 📊 **Streamlit Web-Dashboard:** [http://localhost:8501](http://localhost:8501)
-- 🌐 **FastAPI API-Documentation (Swagger UI):** [http://localhost:8000/docs](http://localhost:8000/docs)
+- **Streamlit Web-Dashboard:** [http://localhost:8501](http://localhost:8501)
+- **FastAPI API-Documentation (Swagger UI):** [http://localhost:8000/docs](http://localhost:8000/docs)
 
 ### 4. Stop the App
 

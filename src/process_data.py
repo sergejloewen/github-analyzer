@@ -5,7 +5,7 @@ import requests
 from src import exceptions as ex
 from dotenv import load_dotenv
 
-load_dotenv()  # Load environment variables from .env file
+load_dotenv()
 
 class GitHubUserRepo(BaseModel):
     """
@@ -45,7 +45,7 @@ def safe_get(url: str, params: dict | None = None, headers: dict | None = None) 
     """
     headers = {"Accept": "application/vnd.github+json"}
 
-    token = os.getenv("GITHUB_TOKEN", "").strip() # Get the GitHub token from environment variables and strip any whitespace
+    token = os.getenv("GITHUB_TOKEN", "").strip()
     if token:
         headers["Authorization"] = f"Bearer {token}"
 
@@ -109,16 +109,13 @@ def analyze_repos(raw_data: list[dict]) -> list[GitHubUserRepo]:
 
     user_repos = []
 
-    # check if list is empty or none
     if not raw_data:
         print("No public repositories found for this user.")
         return []
     
-    # Create GitHubUserRepo instances from the raw data, filtering it in the process and append them to the list
     for repo_data in raw_data:
         repo = GitHubUserRepo(**repo_data)
 
-        # Handle cases where Language is None
         if repo.language is None:
             repo.language = 'Unknown'
 
@@ -146,25 +143,24 @@ def calculate_stats(user_repos: list[GitHubUserRepo], user_id: int, username: st
     total_stars = sum(repo.stars for repo in user_repos)
     total_languages = {}
 
-    # calculate average stars per repo, handle division by zero
     if total_repos > 0:
         average_stars_per_repo = total_stars / total_repos
     else:
         average_stars_per_repo = 0.0
         
-    # calculate all languages used in the repositories and their counts
     for repo in user_repos:
         if not total_languages.get(repo.language):
             total_languages[repo.language] = 1
         else:
             total_languages[repo.language] += 1
 
-    # remove 'Unknown' from the language count if it exists
+    # remove 'Unknown' from the language count if it exists, because it is not relevant to consider
+    # as it is a placeholder for a not specified language of a repository
     if 'Unknown' in total_languages:
         del total_languages['Unknown']
 
     # find the most used language in the list of repositories if the list is not empty,
-    # Unknown and None are filtered out already
+    # Unknown and None are filtered out already, if list is empty, the most used language is set to 'Unknown' as a placeholder
     if not total_languages:
         most_used_language = 'Unknown'
     else:
@@ -185,12 +181,10 @@ def visualize_repos(user_repos: list[GitHubUserRepo], stats: UserStats) -> None:
     Visualize the user's repositories and statistics in a simple table format in CLI
     """
 
-    # Check if there are any repositories to visualize
     if not user_repos:
         print("No public repositories to visualize.")
         return
     
-    # Print the table for user repositories and their statistics
     print(f"\n{'Repository':<30} {'Stars':<10} {'Language':<15}")
     print("-" * 70)
     for repo in user_repos:

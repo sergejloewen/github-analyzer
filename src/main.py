@@ -21,18 +21,15 @@ def get_users(session: Session = Depends(db.get_db)):
     users = session.scalars(sa.select(db.User)).all()
     return users
 
-# Not getting used at the moment, might need to be changed to use user id or
-# the fetch_user_id function needs to be removed/replaced with a different function 
-# that fetches the user id from the database instead of the GitHub API.
-# As otherwise testing this endpoint will be difficult as the user id is not known beforehand 
-# and the fetch_user_id function will return None if the user does not exist on GitHub.
-# Other Idea: Mock the fetch_user_id function in the the test to return a fake user id for testing purposes, 
-# but that might not be the best approach as it will not test the actual full functionality of the endpoint.
+# Not getting used at the moment
+# Also current implementation of this endpoint uses username, which is not unique, 
+# and uses an additional function call to fetch the user ID from GitHub API, which is not ideal and makes testing more difficult.
 @app.get("/api/users/{username}", response_model=res.UserResponse)
 def get_user(username: str, session: Session = Depends(db.get_db)):
     """
     Get a specific user and their statistics + repositories from the database by username
     """
+    
     # Fetch user ID from GitHub API to ensure the user exists 
     # and gets the right user from the database, as the username is not unique in the database 
     # but the user ID is.

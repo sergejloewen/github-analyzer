@@ -26,7 +26,7 @@ def test_get_user_no_repos(client, db_session, sample_users, sample_user_respons
     This test checks if the endpoint returns the expected user data when the user exists in the database but has no repositories.
     """
     # Save a sample user with no repositories to the database
-    user_stats, user_repos = sample_users[2]  # Assuming this is the user with no repos
+    user_stats, user_repos = sample_users[2]
     db_user = db.User(
         id=user_stats.id,
         username=user_stats.username,
@@ -38,24 +38,22 @@ def test_get_user_no_repos(client, db_session, sample_users, sample_user_respons
     db_session.add(db_user)
     db_session.commit()
 
-    # Now test the endpoint for this user
     response = client.get(f"/api/users")
     assert response.status_code == 200
-    assert len(response.json()) == 1  # Ensure there are 1 user in the response
-    assert response.json()[0]["id"] == sample_user_responses[2].id  # Assuming this is the expected response for the user with no repos
+    assert len(response.json()) == 1
+    assert response.json()[0]["id"] == sample_user_responses[2].id
     assert response.json()[0]["username"] == sample_user_responses[2].username
     assert response.json()[0]["total_repos"] == sample_user_responses[2].total_repos
     assert response.json()[0]["total_stars"] == sample_user_responses[2].total_stars
     assert response.json()[0]["average_stars_per_repo"] == sample_user_responses[2].average_stars_per_repo
     assert response.json()[0]["most_used_language"] == sample_user_responses[2].most_used_language
-    assert response.json()[0]["repos"] == []  # Ensure the repos list is empty
+    assert response.json()[0]["repos"] == []
 
 def test_get_users_with_data(client, db_session, sample_users, sample_user_responses):
     """
     Test the /api/users endpoint when the database contains user data.
     This test checks if the endpoint returns the expected list of users when there are users in the database.
     """
-    # Save sample users to the database
     for user_stats, user_repos in sample_users:
         db_user = db.User(
             id=user_stats.id,
@@ -82,7 +80,6 @@ def test_get_users_with_data(client, db_session, sample_users, sample_user_respo
 
     db_session.commit()
 
-    # Now test the endpoint
     response = client.get("/api/users")
     assert response.status_code == 200
     users_data = response.json()
@@ -131,7 +128,6 @@ def test_get_repos_with_data(client, db_session, sample_users, sample_user_respo
 
     db_session.commit()
 
-    # Now test the endpoint
     response = client.get("/api/repos")
     assert response.status_code == 200
     repos_data = response.json()
@@ -167,7 +163,6 @@ def test_get_specific_repo_success(client, db_session):
     db_session.add(test_repo)
     db_session.commit()
 
-    # Now test the endpoint with the created repository ID
     response = client.get(f"/api/repos/{test_repo.id}")
 
     assert response.status_code == 200

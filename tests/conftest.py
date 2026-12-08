@@ -22,10 +22,8 @@ def setup_test_database():
     """
     Set up the test database before running tests and tear it down afterward.
     """
-    # Create the test database tables
     Base.metadata.create_all(bind=engine)
     yield
-    # Drop the test database tables after tests are done
     Base.metadata.drop_all(bind=engine)
 
 @pytest.fixture(scope="function")

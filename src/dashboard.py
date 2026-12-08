@@ -52,7 +52,6 @@ if st.session_state.get("analyze_button"):
                     st.write(f"### Repositories for {user_data['username']}")
                     st.dataframe(df_repos[['name', 'language', 'stars']])
                     st.write("### Language Distribution")
-                    # Goes through the 'language' column and counts the occurrences of each language
                     language_counts = df_repos['language'].value_counts()
                     st.bar_chart(language_counts, horizontal=True)
                 else:
@@ -69,9 +68,8 @@ if st.session_state.get("show_users_button"):
 
             # Remove all metadata fields from user repos besides the name field
             for user in users_data:
-                # Check if the user has a "repos" field and if it's a list
+                # Check if the user has a "repos" field and if it's a list, then create a list of the available repo names into one string
                 if "repos" in user and isinstance(user["repos"], list):
-                    # Extract only the "name" field from each repository and join them into a single string
                     repo_names = [repo["name"] for repo in user["repos"]]
                     user["repos"] = ",  ".join(repo_names)
 
@@ -81,7 +79,6 @@ if st.session_state.get("show_users_button"):
 
             if not df.empty:
                 st.write("### Most Used Language Distribution Across All Users")
-                # Counts the occurrences of each language in the 'most_used_language' column and creates a bar chart
                 language_counts = df['most_used_language'].value_counts()
                 st.bar_chart(language_counts, horizontal=True)
 
@@ -99,7 +96,6 @@ if st.session_state.get("show_repos_button"):
 
             if not df.empty:
                 st.write("### Most Used Language Distribution Across All Repositories")
-                # Counts the occurrences of each language in the 'language' column of a repo
                 language_counts = df['language'].value_counts()
                 st.bar_chart(language_counts, horizontal=True)
 

@@ -21,7 +21,7 @@ def test_transform_repos_to_db_format(sample_users):
             assert db_repo.language == user_repo.language
             assert db_repo.stars == user_repo.stars
             assert db_repo.description == user_repo.description
-    assert isinstance(db_repos[0], db.Repo)  # Check if the first transformed repo is an instance of db.Repo
+    assert isinstance(db_repos[0], db.Repo)
 
 def test_save_new_user_profile(db_session, sample_users):
     """
@@ -71,4 +71,4 @@ def test_update_existing_user_profile(db_session, sample_users):
     assert saved_user.total_stars == updated_user_stats.total_stars
     assert saved_user.average_stars_per_repo == updated_user_stats.average_stars_per_repo
     assert saved_user.most_used_language == updated_user_stats.most_used_language
-    assert len(saved_user.repos) == len(updated_user_repos)  # Ensure the number of repos is updated correctly
+    assert len(saved_user.repos) == len(updated_user_repos)

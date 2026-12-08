@@ -8,9 +8,7 @@ def save_user_profile(session: orm.Session, user_stats: UserStats, git_user_repo
     Save the user, their repositories, and their statistics to the database
     if the user already exists, update their information and repositories; otherwise, create a new user entry.
     """
-    # transform repo list to database-compatible format
     db_repos = transform_repos_to_db_format(git_user_repos)
-    # check if the user already exists in the database
     existing_user = session.scalar(sa.select(db.User).where(db.User.id == user_stats.id))
 
     try:
@@ -36,7 +34,6 @@ def save_user_profile(session: orm.Session, user_stats: UserStats, git_user_repo
 
             session.add(new_user)
 
-        # Commit the changes to the database
         session.commit()
 
     # Handle any exceptions that may occur during the database operations
